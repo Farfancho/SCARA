@@ -1,0 +1,28 @@
+
+{
+    "url": "https://cad.onshape.com/documents/db200d77fe9034588c70b9b4/w/ea0dcf6751cf6308d2efcdd6/e/f7c7f2e76dc46a19bd94b682",
+    "robot_name": "scara_parallel",
+    "output_format": "mujoco",
+    "output_filename": "robot",
+    "assets_directory": "assets",
+    "freejoint": false,
+    "ignore_limits": false,
+    "no_dynamics": false,
+    "joint_properties": {
+        "motor_left": {
+            "actuated": true,
+            "type": "position"
+        },
+        "motor_right": {
+            "actuated": true,
+            "type": "position"
+        },
+        "elbow_left": {
+            "actuated": false
+        },
+        "elbow_right": {
+            "actuated": false
+        }
+    }
+}
+

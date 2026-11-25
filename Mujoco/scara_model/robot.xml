@@ -1,0 +1,92 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/db200d77fe9034588c70b9b4/w/ea0dcf6751cf6308d2efcdd6/e/f7c7f2e76dc46a19bd94b682 -->
+<mujoco model="scara_parallel">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="scara_parallel">
+      <joint frictionloss="0.1" armature="0.005"/>
+      <position kp="10" dampratio="2"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Link part_1 -->
+    <body name="part_1" pos="0 0 0" quat="1 0 0 0" childclass="scara_parallel">
+      <inertial pos="0 0 -0.00590191" mass="0.252509" fullinertia="0.000289946 0.00073382 0.00101049 0 0 0"/>
+      <!-- Part part_1 -->
+      <geom type="mesh" class="visual" pos="0 0 -0.003" quat="1 0 0 0" mesh="part_1" material="part_1_material"/>
+      <geom type="mesh" class="collision" pos="0 0 -0.003" quat="1 0 0 0" mesh="part_1" material="part_1_material"/>
+      <!-- Link part_3 -->
+      <body name="part_3" pos="0.065 0 0.002" quat="0 1 0 0">
+        <!-- Joint from part_1 to part_3 -->
+        <joint axis="0 0 1" name="motor_right" type="hinge"/>
+        <inertial pos="0.0119764 -0.0311025 -0.0166044" mass="0.0474565" fullinertia="6.71263e-05 1.82581e-05 8.45505e-05 2.20932e-05 4.93244e-07 -1.28094e-06"/>
+        <!-- Part part_3 -->
+        <geom type="mesh" class="visual" pos="-0.0606583 -0.0233573 0" quat="0 -0.98316 -0.182749 0" mesh="part_3" material="part_3_material"/>
+        <geom type="mesh" class="collision" pos="-0.0606583 -0.0233573 0" quat="0 -0.98316 -0.182749 0" mesh="part_3" material="part_3_material"/>
+        <!-- Link part_4 -->
+        <body name="part_4" pos="0.0359344 -0.0933205 -0.014" quat="0 0.930293 -0.366818 0">
+          <!-- Joint from part_3 to part_4 -->
+          <joint axis="0 0 1" name="elbow_right" type="hinge"/>
+          <inertial pos="-0.0310247 0.0410595 -0.0035" mass="0.0266787" fullinertia="3.35544e-05 1.94598e-05 5.27963e-05 2.1632e-05 0 0"/>
+          <!-- Part part_4 -->
+          <geom type="mesh" class="visual" pos="-0.065 -0.1 -0.014" quat="1 -0 0 -0" mesh="part_4" material="part_4_material"/>
+          <geom type="mesh" class="collision" pos="-0.065 -0.1 -0.014" quat="1 -0 0 -0" mesh="part_4" material="part_4_material"/>
+          <!-- Frame closing_end_effector_2 -->
+          <site group="3" name="closing_end_effector_2" pos="-0.065 0.0887412 0" quat="0 1 0 0"/>
+          <!-- Frame closing_end_effector_2_z -->
+          <site group="3" name="closing_end_effector_2_z" pos="-0.065 0.0887412 -0.1" quat="0 1 0 0"/>
+        </body>
+      </body>
+      <!-- Link part_3_2 -->
+      <body name="part_3_2" pos="-0.065 0 0.002" quat="0 1 0 0">
+        <!-- Joint from part_1 to part_3_2 -->
+        <joint axis="0 0 1" name="motor_left" type="hinge"/>
+        <inertial pos="-0.0162909 -0.0290758 -0.0166044" mass="0.0474565" fullinertia="5.98927e-05 2.54917e-05 8.45505e-05 -2.80941e-05 -6.70934e-07 -1.19747e-06"/>
+        <!-- Part part_3_2 -->
+        <geom type="mesh" class="visual" pos="-0.0567058 0.0317718 0" quat="0 0.967574 -0.252589 -0" mesh="part_3" material="part_3_material"/>
+        <geom type="mesh" class="collision" pos="-0.0567058 0.0317718 0" quat="0 0.967574 -0.252589 -0" mesh="part_3" material="part_3_material"/>
+        <!-- Link part_4_2 -->
+        <body name="part_4_2" pos="-0.0488797 -0.0872398 -0.021" quat="0.967574 -0 -0 -0.252589">
+          <!-- Joint from part_3_2 to part_4_2 -->
+          <joint axis="0 0 1" name="elbow_left" type="hinge"/>
+          <inertial pos="0.0600956 0.0157672 -0.00222425" mass="0.0326244" fullinertia="8.89588e-06 6.2005e-05 7.0158e-05 -1.61565e-05 -1.91522e-06 -5.50236e-07"/>
+          <!-- Part part_5 -->
+          <geom type="mesh" class="visual" pos="-0.0416001 0.14648 0.021" quat="0 0.900695 0.434451 0" mesh="part_5" material="part_5_material"/>
+          <geom type="mesh" class="collision" pos="-0.0416001 0.14648 0.021" quat="0 0.900695 0.434451 0" mesh="part_5" material="part_5_material"/>
+          <!-- Part part_4_2 -->
+          <geom type="mesh" class="visual" pos="-0.0113804 -0.118724 0.007" quat="0 0.329684 0.944091 0" mesh="part_4" material="part_4_material"/>
+          <geom type="mesh" class="collision" pos="-0.0113804 -0.118724 0.007" quat="0 0.329684 0.944091 0" mesh="part_4" material="part_4_material"/>
+          <!-- Frame closing_end_effector_1 -->
+          <site group="3" name="closing_end_effector_1" pos="0.106112 0.0289875 0.007" quat="0.900695 -0 -0 0.434451"/>
+          <!-- Frame closing_end_effector_1_z -->
+          <site group="3" name="closing_end_effector_1_z" pos="0.106112 0.0289875 0.107" quat="0.900695 -0 -0 0.434451"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="part_3.stl"/>
+    <mesh file="part_4.stl"/>
+    <mesh file="part_1.stl"/>
+    <mesh file="part_5.stl"/>
+    <material name="part_1_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="part_3_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="part_4_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="part_5_material" rgba="0.768627 0.886275 0.952941 1"/>
+  </asset>
+  <actuator>
+    <position class="scara_parallel" name="motor_right" joint="motor_right"/>
+    <position class="scara_parallel" name="motor_left" joint="motor_left"/>
+  </actuator>
+  <equality>
+    <connect site1="closing_end_effector_1" site2="closing_end_effector_2"/>
+    <connect site1="closing_end_effector_1_z" site2="closing_end_effector_2_z"/>
+  </equality>
+</mujoco>
