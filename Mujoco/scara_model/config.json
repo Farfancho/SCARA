@@ -23,6 +23,12 @@
         "elbow_right": {
             "actuated": false
         }
+    },
+    "equalities": {
+    "*": {
+        "solref": "0.005 1",
+        "solimp": "0.99 0.999 0.0005 0.5 2"
     }
+}
 }
 
