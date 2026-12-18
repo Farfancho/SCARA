@@ -59,16 +59,16 @@ def main():
             step_start = time.perf_counter()
 
             # Enviar referencias despues de 2 segundos
-            if data.time >= 2.0 and not command_sent:
+            if data.time >= 3.0 and not command_sent:
 
                 set_motor_position(
                     model, data, calibration,
-                    "motor_left", np.radians(80)
+                    "motor_left", np.radians(90)
                 )
 
                 set_motor_position(
                     model, data, calibration,
-                    "motor_right", np.radians(100)
+                    "motor_right", np.radians(80)
                 )
 
                 command_sent = True
