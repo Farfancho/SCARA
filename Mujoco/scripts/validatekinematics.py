@@ -83,3 +83,30 @@ if __name__ == "__main__":
 
     print("Beta izquierdo:", np.degrees(beta_left))
 
+    theta_left_ref = np.radians(71.33)
+    theta_right_ref = np.radians(107.39)
+
+    P_ref = kinematics.forward_kinematics(
+        theta_left_ref, theta_right_ref
+    )
+
+    A = np.array([-kinematics.BASE_DISTANCE / 2, 0])   
+    B = np.array([kinematics.BASE_DISTANCE / 2, 0])
+
+    r_left_ref = P_ref - A
+    r_right_ref = P_ref - B
+
+    alpha_left_ref = np.arctan2(
+        r_left_ref[1], r_left_ref[0]
+    )
+
+    alpha_right_ref = np.arctan2(
+        r_right_ref[1], r_right_ref[0]
+    )
+
+    s_left = np.sign(theta_left_ref - alpha_left_ref)
+    s_right = np.sign(theta_right_ref - alpha_right_ref)
+
+    print("Modo de trabajo izquierdo:", s_left)
+    print("Modo de trabajo derecho:", s_right)
+
