@@ -73,6 +73,48 @@ def geometric_to_mujoco(theta, offset, sign):
 
     return q
 
+def get_passive_calibration(model, data, motor_name, elbow_name):
+    motor_id = model.joint(motor_name).id
+    elbow_id = model.joint(elbow_name).id
+
+    A = data.xanchor[motor_id][:2]
+    C = data.xanchor[elbow_id][:2]
+    P = data.site("closing_end_effector_1").xpos[:2]
+
+    v1 = C - A
+    theta = np.arctan2(v1[1], v1[0])
+
+    v2 = P - C
+    rho = np.arctan2(v2[1], v2[0])
+
+    gamma = rho - theta
+
+    sign = np.sign(data.xaxis[elbow_id][2])
+
+    qpos_address = model.jnt_qposadr[elbow_id]
+    q = data.qpos[qpos_address]
+
+    offset = gamma - sign * q
+
+    return offset, sign 
+
+def calibrate_passive_joints(model):
+
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+
+    calibration = {}
+
+    calibration["elbow_left"] = get_passive_calibration(
+        model, data, "motor_left", "elbow_left"
+    )
+
+    calibration["elbow_right"] = get_passive_calibration(
+        model, data, "motor_right", "elbow_right"
+    )
+
+    return calibration
+
 if __name__ == "__main__":
 
     model = mujoco.MjModel.from_xml_path(
@@ -104,3 +146,10 @@ if __name__ == "__main__":
         calibration["motor_left"]["sign"]
     )
 
+    passive_calibration = calibrate_passive_joints(model)
+
+    for name, (offset, sign) in passive_calibration.items():
+
+        print(name)
+        print("Offset:", np.degrees(offset))
+        print("Sign:", sign)

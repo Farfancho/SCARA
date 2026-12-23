@@ -37,80 +37,80 @@
       <!-- Link arm -->
       <body name="arm" pos="0.065 0 0.002" quat="0 1 0 0">
         <!-- Joint from base to arm -->
-        <joint axis="0 0 1" name="motor_right" type="hinge" range="-1.5707963267948999 1.5707963267948932"/>
-        <inertial pos="-3.009e-09 -0.0518182 -0.0168247" mass="0.0640759" fullinertia="0.000130814 1.04052e-05 0.00014024 1.1e-11 0 -2.19822e-06"/>
+        <joint axis="0 0 1" name="motor_right" type="hinge" range="-1.5707963267948986 1.5707963267948946"/>
+        <inertial pos="-2.559e-09 -0.0316205 -0.0167086" mass="0.0546731" fullinertia="4.8918e-05 8.23331e-06 5.62581e-05 6e-12 0 -1.32428e-06"/>
         <!-- Part bearing8 -->
-        <geom type="mesh" class="visual" pos="0 -0.1 -0.014" quat="0 -1 -0 0" mesh="bearing8" material="bearing8_material"/>
-        <geom type="mesh" class="collision" pos="0 -0.1 -0.014" quat="0 -1 -0 0" mesh="bearing8" material="bearing8_material"/>
+        <geom type="mesh" class="visual" pos="0 -0.06 -0.014" quat="0 -1 -0 0" mesh="bearing8" material="bearing8_material"/>
+        <geom type="mesh" class="collision" pos="0 -0.06 -0.014" quat="0 -1 -0 0" mesh="bearing8" material="bearing8_material"/>
         <!-- Part arm -->
         <geom type="mesh" class="visual" pos="-0.065 -0 0" quat="0 -1 -0 0" mesh="arm" material="arm_material"/>
         <geom type="mesh" class="collision" pos="-0.065 -0 0" quat="0 -1 -0 0" mesh="arm" material="arm_material"/>
         <!-- Link forearm -->
-        <body name="forearm" pos="0 -0.1 -0.014" quat="0 -1 0 0">
+        <body name="forearm" pos="0 -0.06 -0.014" quat="0 -1 0 0">
           <!-- Joint from arm to forearm -->
-          <joint axis="0 0 1" name="elbow_right" type="hinge" range="-0.6108652381979967 1.0471975511966163"/>
-          <inertial pos="-0.0317232 0.042481 -0.0035" mass="0.0619385" fullinertia="0.000102737 5.7637e-05 0.000159886 7.09256e-05 0 -0"/>
+          <joint axis="0 0 1" name="elbow_right" type="hinge" range="-0.6108652381980494 1.0471975511965634"/>
+          <inertial pos="-0.0311491 0.064448 -0.0035" mass="0.0688662" fullinertia="0.000243503 6.14761e-05 0.000304435 0.000113603 0 -0"/>
           <!-- Part forearm -->
-          <geom type="mesh" class="visual" pos="-0.065 -0.1 -0.014" quat="1 0 0 0" mesh="forearm" material="forearm_material"/>
-          <geom type="mesh" class="collision" pos="-0.065 -0.1 -0.014" quat="1 0 0 0" mesh="forearm" material="forearm_material"/>
+          <geom type="mesh" class="visual" pos="-0.065 -0.06 -0.014" quat="1 0 -0 0" mesh="forearm" material="forearm_material"/>
+          <geom type="mesh" class="collision" pos="-0.065 -0.06 -0.014" quat="1 0 -0 0" mesh="forearm" material="forearm_material"/>
           <!-- Part bearing8_2 -->
-          <geom type="mesh" class="visual" pos="0 0 0" quat="0 -1 -0 -0" mesh="bearing8" material="bearing8_material"/>
-          <geom type="mesh" class="collision" pos="0 0 0" quat="0 -1 -0 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="visual" pos="0 0 0" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
           <!-- Part bearing8_3 -->
-          <geom type="mesh" class="visual" pos="-0.065 0.0887412 0" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
-          <geom type="mesh" class="collision" pos="-0.065 0.0887412 0" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="visual" pos="-0.065 0.135185 0" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="collision" pos="-0.065 0.135185 0" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
           <!-- Frame closing_end_effector_2 -->
-          <site group="3" name="closing_end_effector_2" pos="-0.065 0.0887412 0" quat="0 1 0 0"/>
+          <site group="3" name="closing_end_effector_2" pos="-0.065 0.135185 0" quat="0 1 0 0"/>
           <!-- Frame closing_end_effector_2_z -->
-          <site group="3" name="closing_end_effector_2_z" pos="-0.065 0.0887412 -0.1" quat="0 1 0 0"/>
+          <site group="3" name="closing_end_effector_2_z" pos="-0.065 0.135185 -0.1" quat="0 1 0 0"/>
         </body>
       </body>
       <!-- Link arm_2 -->
       <body name="arm_2" pos="-0.065 0 0.002" quat="0 1 0 0">
         <!-- Joint from base to arm_2 -->
-        <joint axis="0 0 1" name="motor_left" type="hinge" range="-1.5707963267948786 1.5707963267949145"/>
-        <inertial pos="-3.009e-09 -0.0518182 -0.0168247" mass="0.0640759" fullinertia="0.000130814 1.04052e-05 0.00014024 1.1e-11 0 -2.19822e-06"/>
+        <joint axis="0 0 1" name="motor_left" type="hinge" range="-1.5707963267948968 1.5707963267948963"/>
+        <inertial pos="-2.559e-09 -0.0316205 -0.0167086" mass="0.0546731" fullinertia="4.8918e-05 8.23331e-06 5.62581e-05 6e-12 0 -1.32428e-06"/>
         <!-- Part arm_2 -->
-        <geom type="mesh" class="visual" pos="-0.065 0 0" quat="0 -1 0 0" mesh="arm" material="arm_material"/>
-        <geom type="mesh" class="collision" pos="-0.065 0 0" quat="0 -1 0 0" mesh="arm" material="arm_material"/>
+        <geom type="mesh" class="visual" pos="-0.065 0 0" quat="0 1 0 0" mesh="arm" material="arm_material"/>
+        <geom type="mesh" class="collision" pos="-0.065 0 0" quat="0 1 0 0" mesh="arm" material="arm_material"/>
         <!-- Part bearing8_4 -->
-        <geom type="mesh" class="visual" pos="-0 -0.1 -0.014" quat="0 -1 0 0" mesh="bearing8" material="bearing8_material"/>
-        <geom type="mesh" class="collision" pos="-0 -0.1 -0.014" quat="0 -1 0 0" mesh="bearing8" material="bearing8_material"/>
+        <geom type="mesh" class="visual" pos="0 -0.06 -0.014" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
+        <geom type="mesh" class="collision" pos="0 -0.06 -0.014" quat="0 1 0 0" mesh="bearing8" material="bearing8_material"/>
         <!-- Link forearm_2 -->
-        <body name="forearm_2" pos="-0 -0.1 -0.021" quat="1 0 0 -0">
+        <body name="forearm_2" pos="-0 -0.06 -0.021" quat="1 0 -0 -0">
           <!-- Joint from arm_2 to forearm_2 -->
-          <joint axis="0 0 1" name="elbow_left" type="hinge" range="-0.6535052591635011 1.004557530231112"/>
-          <inertial pos="0.0393249 -0.0543131 -0.00177561" mass="0.0821837" fullinertia="0.000136039 7.72069e-05 0.000211106 9.47339e-05 -3.63858e-06 4.87903e-06"/>
+          <joint axis="0 0 1" name="elbow_left" type="hinge" range="-0.2855110337607991 1.372551755633814"/>
+          <inertial pos="0.0386375 -0.080616 -0.00190967" mass="0.0891114" fullinertia="0.00032296 8.15962e-05 0.000402322 0.000151476 -3.736e-06 7.73333e-06"/>
           <!-- Part bearing8_5 -->
-          <geom type="mesh" class="visual" pos="0 0 0" quat="0 0.988286 -0.152614 -0" mesh="bearing8" material="bearing8_material"/>
-          <geom type="mesh" class="collision" pos="0 0 0" quat="0 0.988286 -0.152614 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="visual" pos="0 -0 0" quat="0 0.943681 -0.330856 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="collision" pos="0 -0 0" quat="0 0.943681 -0.330856 -0" mesh="bearing8" material="bearing8_material"/>
           <!-- Part bearing8_6 -->
-          <geom type="mesh" class="visual" pos="0.065 -0.0887412 0.007" quat="0 0.988286 -0.152614 -0" mesh="bearing8" material="bearing8_material"/>
-          <geom type="mesh" class="collision" pos="0.065 -0.0887412 0.007" quat="0 0.988286 -0.152614 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="visual" pos="0.065 -0.135185 0.007" quat="0 0.943681 -0.330856 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="collision" pos="0.065 -0.135185 0.007" quat="0 0.943681 -0.330856 -0" mesh="bearing8" material="bearing8_material"/>
           <!-- Part fixingjoint -->
-          <geom type="mesh" class="visual" pos="0.121934 0.091208 0.021" quat="0 0.988286 -0.152614 -0" mesh="fixingjoint" material="fixingjoint_material"/>
-          <geom type="mesh" class="collision" pos="0.121934 0.091208 0.021" quat="0 0.988286 -0.152614 -0" mesh="fixingjoint" material="fixingjoint_material"/>
+          <geom type="mesh" class="visual" pos="0.186882 0.017268 0.021" quat="0 0.943681 -0.330856 -0" mesh="fixingjoint" material="fixingjoint_material"/>
+          <geom type="mesh" class="collision" pos="0.186882 0.017268 0.021" quat="0 0.943681 -0.330856 -0" mesh="fixingjoint" material="fixingjoint_material"/>
           <!-- Part bearing8_7 -->
-          <geom type="mesh" class="visual" pos="0.065 -0.0887412 0" quat="0 0.988286 -0.152614 -0" mesh="bearing8" material="bearing8_material"/>
-          <geom type="mesh" class="collision" pos="0.065 -0.0887412 0" quat="0 0.988286 -0.152614 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="visual" pos="0.065 -0.135185 0" quat="0 0.943681 -0.330856 -0" mesh="bearing8" material="bearing8_material"/>
+          <geom type="mesh" class="collision" pos="0.065 -0.135185 0" quat="0 0.943681 -0.330856 -0" mesh="bearing8" material="bearing8_material"/>
           <!-- Part forearm_2 -->
-          <geom type="mesh" class="visual" pos="-0.114949 -0.0318069 0.007" quat="0 -0.806738 -0.590909 -0" mesh="forearm" material="forearm_material"/>
-          <geom type="mesh" class="collision" pos="-0.114949 -0.0318069 0.007" quat="0 -0.806738 -0.590909 -0" mesh="forearm" material="forearm_material"/>
+          <geom type="mesh" class="visual" pos="-0.087453 -0.0133028 0.007" quat="0 -0.901234 -0.433333 0" mesh="forearm" material="forearm_material"/>
+          <geom type="mesh" class="collision" pos="-0.087453 -0.0133028 0.007" quat="0 -0.901234 -0.433333 0" mesh="forearm" material="forearm_material"/>
           <!-- Frame closing_end_effector_1 -->
-          <site group="3" name="closing_end_effector_1" pos="0.065 -0.0887412 0.007" quat="0.988286 -0 0 -0.152614"/>
+          <site group="3" name="closing_end_effector_1" pos="0.065 -0.135185 0.007" quat="0.943681 0 -0 -0.330856"/>
           <!-- Frame closing_end_effector_1_z -->
-          <site group="3" name="closing_end_effector_1_z" pos="0.065 -0.0887412 0.107" quat="0.988286 -0 0 -0.152614"/>
+          <site group="3" name="closing_end_effector_1_z" pos="0.065 -0.135185 0.107" quat="0.943681 0 -0 -0.330856"/>
         </body>
       </body>
     </body>
   </worldbody>
   <asset>
-    <mesh file="base.stl"/>
     <mesh file="bearing8.stl"/>
+    <mesh file="arm.stl"/>
+    <mesh file="forearm.stl"/>
+    <mesh file="base.stl"/>
     <mesh file="bearing12.stl"/>
     <mesh file="fixingjoint.stl"/>
-    <mesh file="forearm.stl"/>
-    <mesh file="arm.stl"/>
     <material name="bearing12_material" rgba="0.34902 0.376471 0.4 1"/>
     <material name="base_material" rgba="0.615686 0.811765 0.929412 1"/>
     <material name="bearing8_material" rgba="0.262745 0.282353 0.301961 1"/>

@@ -1,9 +1,9 @@
 import numpy as np
 
 BASE_DISTANCE = 0.130
-L1 = 0.100
-L2 = 0.100
-L3 = 0.110
+L1 = 0.060
+L2 = 0.060
+L3 = 0.150
 WORKING_MODE_LEFT = 1
 WORKING_MODE_RIGHT = -1
 
@@ -93,15 +93,42 @@ def inverse_kinematics(P):
     
     return theta_left, theta_right
 
+def get_forearm_angle(elbow_position, P):
+    v = P - elbow_position
+
+    rho = np.arctan2(v[1], v[0])
+
+    return rho
+
+def get_elbow_angle(elbow_position, P, theta):
+    rho = get_forearm_angle(elbow_position, P)
+
+    gamma = rho - theta
+
+    return gamma
+
+def get_passive_joint_angles(P, theta_left, theta_right):
+    A = np.array([-BASE_DISTANCE / 2, 0])
+    B = np.array([BASE_DISTANCE / 2, 0])
+    C = get_elbow_position(A, L1, theta_left)
+    D = get_elbow_position(B, L2, theta_right)
+
+    gamma_left = get_elbow_angle(C, P, theta_left)
+    gamma_right = get_elbow_angle(D, P, theta_right)
+
+    return gamma_left, gamma_right
+
 if __name__ == "__main__":
-    P_desired = np.array([0.0, 0.150])
 
-    theta_left, theta_right = inverse_kinematics(P_desired)
+    theta_left = np.radians(90)
+    theta_right = np.radians(90)
 
-    P_calculated = forward_kinematics(theta_left, theta_right)
+    P = forward_kinematics(theta_left, theta_right)
 
-    error = np.linalg.norm(P_desired - P_calculated)
+    gamma_left, gamma_right = get_passive_joint_angles(
+        P, theta_left, theta_right
+    )
 
-    print("Posición deseada:", P_desired)
-    print("Posición calculada:", P_calculated)
-    print(f"Error: {error * 1000:.10f} mm")
+    print("Posición:", P * 1000)
+    print("Codo izquierdo:", np.degrees(gamma_left))
+    print("Codo derecho:", np.degrees(gamma_right))
